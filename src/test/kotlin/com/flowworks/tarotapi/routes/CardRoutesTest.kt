@@ -58,6 +58,15 @@ class CardRoutesTest {
     }
 
     @Test
+    fun `list cards allows any origin`() = testApp {
+        for (path in listOf("/api/v1/cards", "/api/v1/cards/", "/api/v1/cards/?suit=wands")) {
+            val response = client.get(path)
+
+            assertEquals("*", response.headers[HttpHeaders.AccessControlAllowOrigin], path)
+        }
+    }
+
+    @Test
     fun `filtering by suit returns only that suit`() = testApp {
         val response = jsonClient().get("/api/v1/cards?suit=wands")
 

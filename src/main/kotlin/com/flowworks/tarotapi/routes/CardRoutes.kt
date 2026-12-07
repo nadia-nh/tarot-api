@@ -13,6 +13,8 @@ fun Route.cardRoutes() {
         get {
             val suit = call.request.queryParameters["suit"]
             val cards = CardRepository.getAll(suit)
+            // Public, read-only data with no cookies or login, so any origin may read it.
+            call.response.header(HttpHeaders.AccessControlAllowOrigin, "*")
             call.respond(CardListResponse(count = cards.size, cards = cards))
         }
         get("/{id}") {
